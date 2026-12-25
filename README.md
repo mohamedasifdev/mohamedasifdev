@@ -11,7 +11,7 @@
 
 <picture><source media="(prefers-color-scheme: dark)" srcset="profile/cards/tools-dark.svg"><img src="profile/cards/tools-light.svg" width="100%" alt="Tools and platforms: ESLint, Vercel, Vite, Git, GitHub, VS Code, Thunder Client, Postman, Netlify, Figma"></picture>
 
-<a href="https://leetcode.com/u/RFj2QGlLbm/"><picture><source media="(prefers-color-scheme: dark)" srcset="profile/cards/leetcode-dark.svg"><img src="profile/cards/leetcode-light.svg" width="100%" alt="LeetCode: 24 problems solved (Easy 11, Medium 13), mostly in JavaScript"></picture></a>
+<a href="https://leetcode.com/u/RFj2QGlLbm/"><picture><source media="(prefers-color-scheme: dark)" srcset="profile/cards/leetcode-dark.svg"><img src="profile/cards/leetcode-light.svg" width="100%" alt="LeetCode: 25 problems solved (Easy 11, Medium 14), mostly in JavaScript"></picture></a>
 
 <picture><source media="(prefers-color-scheme: dark)" srcset="profile/cards/stats-dark.svg"><img src="profile/cards/stats-light.svg" width="49%" alt="Stats: Contribs 573, Active 137, Best day 28, Repos 29, PRs 5"></picture> <picture><source media="(prefers-color-scheme: dark)" srcset="profile/cards/languages-dark.svg"><img src="profile/cards/languages-light.svg" width="49%" alt="Languages: TypeScript 60%, JavaScript 25%, HTML 9%, CSS 6%"></picture>
 
