@@ -13,9 +13,9 @@
 
 <a href="https://leetcode.com/u/RFj2QGlLbm/"><picture><source media="(prefers-color-scheme: dark)" srcset="profile/cards/leetcode-dark.svg"><img src="profile/cards/leetcode-light.svg" width="100%" alt="LeetCode: 24 problems solved (Easy 11, Medium 13), mostly in JavaScript"></picture></a>
 
-<picture><source media="(prefers-color-scheme: dark)" srcset="profile/cards/stats-dark.svg"><img src="profile/cards/stats-light.svg" width="49%" alt="Stats: Contribs 551, Active 137, Best day 26, Repos 29, PRs 3"></picture> <picture><source media="(prefers-color-scheme: dark)" srcset="profile/cards/languages-dark.svg"><img src="profile/cards/languages-light.svg" width="49%" alt="Languages: TypeScript 45%, JavaScript 34%, HTML 13%, CSS 8%"></picture>
+<picture><source media="(prefers-color-scheme: dark)" srcset="profile/cards/stats-dark.svg"><img src="profile/cards/stats-light.svg" width="49%" alt="Stats: Contribs 553, Active 137, Best day 26, Repos 29, PRs 3"></picture> <picture><source media="(prefers-color-scheme: dark)" srcset="profile/cards/languages-dark.svg"><img src="profile/cards/languages-light.svg" width="49%" alt="Languages: TypeScript 45%, JavaScript 34%, HTML 13%, CSS 8%"></picture>
 
-<picture><source media="(prefers-color-scheme: dark)" srcset="profile/cards/contributions-dark.svg"><img src="profile/cards/contributions-light.svg" width="100%" alt="551 contributions since 2025, longest streak 21 days"></picture>
+<picture><source media="(prefers-color-scheme: dark)" srcset="profile/cards/contributions-dark.svg"><img src="profile/cards/contributions-light.svg" width="100%" alt="553 contributions since 2025, longest streak 21 days"></picture>
 
 <a href="mailto:asifmohamed491@gmail.com"><picture><source media="(prefers-color-scheme: dark)" srcset="profile/cards/gmail-dark.svg"><img src="profile/cards/gmail-light.svg" width="49%" alt="Gmail: asifmohamed491@gmail.com"></picture></a> <a href="https://www.linkedin.com/in/mohamedasif07/"><picture><source media="(prefers-color-scheme: dark)" srcset="profile/cards/linkedin-dark.svg"><img src="profile/cards/linkedin-light.svg" width="49%" alt="LinkedIn: mohamedasif07"></picture></a>
 
