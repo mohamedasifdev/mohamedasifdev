@@ -1,8 +1,11 @@
 // Reads the public GitHub numbers for config.username and saves them to data/github.json.
 import { mkdir, readFile, writeFile } from "node:fs/promises";
+import { findSkills } from "./skills.mjs";
 
 const dir = new URL("./", import.meta.url);
-const { username: login, leetcode } = JSON.parse(await readFile(new URL("config.json", dir), "utf8"));
+const { username, leetcode } = JSON.parse(await readFile(new URL("config.json", dir), "utf8"));
+// On GitHub the repo's owner is used, so renaming the account does not break the daily update.
+const login = process.env.GITHUB_REPOSITORY_OWNER || username;
 
 // LeetCode first. It sometimes turns automated visitors away: then the last saved numbers stay.
 if (leetcode) {
@@ -50,7 +53,7 @@ const gql = async (query, variables) => {
 };
 
 const base = await gql(
-  `query($login:String!){user(login:$login){createdAt followers{totalCount} pullRequests{totalCount} issues{totalCount} contributionsCollection{contributionYears}}}`,
+  `query($login:String!){user(login:$login){name bio location websiteUrl socialAccounts(first:10){nodes{provider displayName url}} createdAt followers{totalCount} pullRequests{totalCount} issues{totalCount} contributionsCollection{contributionYears}}}`,
   { login }
 );
 
@@ -59,7 +62,10 @@ for (let after = null; ; ) {
   const { repositories: r } = await gql(
     `query($login:String!,$after:String){user(login:$login){repositories(first:100,after:$after,ownerAffiliations:OWNER,privacy:PUBLIC){
       pageInfo{hasNextPage endCursor}
-      nodes{isFork stargazerCount languages(first:20,orderBy:{field:SIZE,direction:DESC}){edges{size node{name}}}}}}}`,
+      nodes{name isFork homepageUrl stargazerCount
+        defaultBranchRef{target{... on Commit{history(first:15){nodes{abbreviatedOid messageHeadline committedDate parents{totalCount} author{name}}}}}}
+        object(expression:"HEAD:"){... on Tree{entries{name object{... on Tree{entries{name}}}}}}
+        languages(first:20,orderBy:{field:SIZE,direction:DESC}){edges{size node{name}}}}}}}`,
     { login, after }
   );
   repos.push(...r.nodes);
@@ -83,11 +89,45 @@ for (const year of [...base.contributionsCollection.contributionYears].sort()) {
   });
 }
 
+// Packages used by each repo, from package.json in the root or one folder down.
+const own = repos.filter((r) => !r.isFork);
+const packages = await Promise.all(own.map(async (r) => {
+  const entries = r.object?.entries ?? [], paths = [];
+  if (entries.some((e) => e.name === "package.json")) paths.push("package.json");
+  for (const e of entries) if (e.name !== "node_modules" && e.object?.entries?.some((f) => f.name === "package.json")) paths.push(`${e.name}/package.json`);
+  if (!paths.length) return [];
+  const { repository } = await gql(
+    `query($login:String!,$repo:String!){user(login:$login){repository(name:$repo){${paths.map((p, i) => `p${i}:object(expression:${JSON.stringify("HEAD:" + p)}){... on Blob{text}}`).join(" ")}}}}`,
+    { login, repo: r.name }
+  );
+  return Object.values(repository).flatMap((file) => {
+    try {
+      const json = JSON.parse(file.text);
+      return Object.keys({ ...json.dependencies, ...json.devDependencies });
+    } catch { return []; } // a broken package.json in one repo should not stop the update
+  });
+}));
+const skills = findSkills(own.map((r, i) => ({ languages: r.languages.edges.map((e) => e.node.name), homepage: r.homepageUrl, packages: packages[i] })));
+
+// The newest commit of each repo, newest first. Merges, bots and this profile repo are left out.
+const work = own
+  .filter((r) => r.name.toLowerCase() !== login.toLowerCase())
+  .map((r) => {
+    const c = r.defaultBranchRef?.target?.history?.nodes.find((n) => n.parents.totalCount < 2 && !n.author?.name?.endsWith("[bot]"));
+    return c && { repo: r.name, hash: c.abbreviatedOid.slice(0, 7), message: c.messageHeadline, date: c.committedDate };
+  })
+  .filter(Boolean)
+  .sort((a, b) => Date.parse(b.date) - Date.parse(a.date))
+  .slice(0, 5);
+
 const languages = {};
 for (const r of repos) if (!r.isFork) for (const e of r.languages.edges) languages[e.node.name] = (languages[e.node.name] ?? 0) + e.size;
 
 const out = {
   today: new Date().toISOString().slice(0, 10),
+  profile: { name: base.name, bio: base.bio, location: base.location, website: base.websiteUrl, accounts: base.socialAccounts.nodes },
+  work,
+  skills,
   createdAt: base.createdAt.slice(0, 10),
   followers: base.followers.totalCount,
   pullRequests: base.pullRequests.totalCount,
@@ -99,4 +139,4 @@ const out = {
 };
 await mkdir(new URL("data/", dir), { recursive: true });
 await writeFile(new URL("data/github.json", dir), JSON.stringify(out));
-console.log(`Saved ${years.reduce((n, y) => n + y.total, 0)} contributions, ${out.repos} public repos.`);
+console.log(`Saved ${years.reduce((n, y) => n + y.total, 0)} contributions, ${out.repos} public repos, ${skills.length} skills, latest work in ${work[0]?.repo ?? "no repo"}.`);

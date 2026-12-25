@@ -14,6 +14,33 @@ const icons = new Map(Object.values(simpleIcons).map((i) => [i.slug, i]));
 const fontFile = (w) => readFile(new URL(`node_modules/@fontsource/jetbrains-mono/files/jetbrains-mono-latin-${w}-normal.woff2`, dir));
 const fonts = { 400: await fontFile(400), 700: await fontFile(700) };
 
+// ---------- what GitHub says about the person; config.json fills the gaps ----------
+const person = data.profile ?? {};
+const clean = (s) => String(s ?? "").replace(/[\u0000-\u001f\u007f]+/g, " ").trim();
+const clip = (s, n) => (s.length > n ? s.slice(0, Math.max(1, n - 3)).trimEnd() + "..." : s);
+// bio "Role | anything else": the first part is the role, the rest the line under it
+const [bioRole, ...bioRest] = clean(person.bio).split("|").map((s) => s.trim()).filter(Boolean);
+cfg.fullName = clean(person.name) || cfg.fullName;
+cfg.headerName = clean(person.name).split(" ").at(-1).replace(/[^a-z]/gi, "") || cfg.headerName;
+if (bioRole) {
+  cfg.role = clip(bioRole, 30);
+  cfg.tagline = bioRest.join(" | ");
+}
+cfg.location = clip(clean(person.location) || cfg.location, 24);
+// skills: the ones in config.json plus every tool found in the public repos, most used first
+const uses = new Map((data.skills ?? []).map((s) => [s.slug, s.repos]));
+for (const s of cfg.stacks) {
+  for (const k of data.skills ?? []) if (k.stack === s.id && icons.has(k.slug) && !s.tools.some((t) => t[0] === k.slug)) s.tools.push([k.slug, k.label]);
+  s.tools.sort((a, b) => (uses.get(b[0]) ?? 0) - (uses.get(a[0]) ?? 0));
+}
+// contacts: config.json, plus the website and any other account linked on the GitHub profile
+const web = (u) => /^https?:\/\//i.test(u ?? "");
+for (const a of person.accounts ?? []) {
+  const icon = { twitter: "x" }[a.provider.toLowerCase()] ?? a.provider.toLowerCase();
+  if (web(a.url) && (icons.has(icon) || icon === "linkedin") && !cfg.contacts.some((k) => k.icon === icon)) cfg.contacts.push({ icon, label: clip(clean(a.displayName), 34), url: a.url });
+}
+if (web(person.website)) cfg.contacts.push({ icon: "website", label: clip(person.website.replace(/^https?:\/\/|\/$/gi, ""), 34), url: person.website });
+
 const LOOP = 14; // seconds: build, hold, clear, build again
 const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" })[c]);
 const n1 = (v) => +v.toFixed(1);
@@ -150,24 +177,31 @@ function header(c, mode) {
   out += `<defs><linearGradient id="s"><stop offset="0" stop-color="#fff" stop-opacity="0"/><stop offset=".5" stop-color="#fff"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></linearGradient><clipPath id="n">${Object.values(on).flat().join("")}</clipPath></defs><g clip-path="url(#n)"><rect class="sweep" x="${x0 - 100}" y="${y0}" width="120" height="${n1(H)}" fill="url(#s)"/></g>`;
   const ty = y0 + H + 40;
   out += show(2.6, text(x0, ty, 26, cfg.role, { fill: c.text, weight: 700 }));
-  out += show(2.9, text(x0, ty + 34, 20, cfg.tagline, { fill: c.muted }));
+  // a long bio gets smaller letters, down to 15, and is cut only after that
+  const room = 1280 - 36 - x0, fit = Math.min(20, Math.max(15, room / (cfg.tagline.length * 0.6)));
+  out += show(2.9, text(x0, ty + 34, n1(fit), clip(cfg.tagline, Math.floor(room / (fit * 0.6))), { fill: c.muted }));
   out += text(1280 - 36, ty, 20, cfg.location, { fill: c.muted, anchor: "end" });
   return out;
 }
 
 // ---------- 2. about ----------
 const hash = (s) => { let h = 0x811c9dc5; for (const ch of s) h = Math.imul(h ^ ch.charCodeAt(0), 0x01000193); return (h >>> 0).toString(16).padStart(8, "0").slice(0, 7); };
-const aboutH = 96 + cfg.about.length * 50;
+const longDate = (d) => new Date(d).toLocaleDateString("en-GB", { day: "numeric", month: "short", year: "numeric", timeZone: "UTC" });
+// The newest commit of the last few repos, then the day the account was made. Without data: the lines in config.json.
+const log = data.work?.length
+  ? [...data.work.map((w) => ({ hash: w.hash, message: `${w.repo}: ${clean(w.message)}`, date: longDate(w.date) })), { message: "joined GitHub", date: longDate(data.createdAt) }]
+  : cfg.about;
+const aboutH = 96 + log.length * 50;
 function about(c) {
   let out = heading(c, "git log --graph", "main", 1280);
   const y = (i) => 106 + i * 50;
-  out += show(0.2, `<rect x="47" y="${y(0)}" width="4" height="${y(cfg.about.length - 1) - y(0)}" fill="${c.squares[3]}"/>`, "draw");
-  cfg.about.forEach((a, i) => {
+  out += show(0.2, `<rect x="47" y="${y(0)}" width="4" height="${y(log.length - 1) - y(0)}" fill="${c.squares[3]}"/>`, "draw");
+  log.forEach((a, i) => {
     let x = 78, row = rect(39, y(i) - 10, 20, c.squares[3]);
     const add = (t, fill, weight) => { row += text(x, y(i) + 7, 21, t, { fill, weight }); x += textWidth(t, 21) + 14; };
-    add(hash(a.message), c.accent);
+    add(a.hash ?? hash(a.message), c.accent);
     if (i === 0) add("(HEAD -> main)", c.accent, 700);
-    add(a.message, c.text);
+    add(clip(a.message, Math.floor((1244 - textWidth(a.date, 19) - 24 - x) / (21 * 0.6))), c.text);
     row += text(1244, y(i) + 7, 19, a.date, { fill: c.muted, anchor: "end" });
     out += show(0.4 + i * 0.45, row);
   });
@@ -184,6 +218,7 @@ const LINE_ICONS = {
   responsive: "M2 4h15v11H2zM7 19h5M9.500 15v4M16 9h6v12h-6zM18.500 18.500h1",
   restapi: "M8 4c-3 0-3 2-3 4s0 4-3 4c3 0 3 2 3 4s0 4 3 4M16 4c3 0 3 2 3 4s0 4 3 4c-3 0-3 2-3 4s0 4-3 4M9 12h.1M12 12h.1M15 12h.1",
   multer: "M12 16V4M7 9l5-5 5 5M3 15v5h18v-5",
+  website: "M12 3a9 9 0 1 0 0 18a9 9 0 0 0 0-18zM3 12h18M12 3c-5 5-5 13 0 18M12 3c5 5 5 13 0 18",
   openai: "M12 3l8 4.5v9L12 21l-8-4.5v-9zM12 3v18M4 7.5l16 9M20 7.5l-16 9",
 };
 const stackSize = (s) => { const per = s.perRow; return { per, w: 1280, h: 78 + Math.ceil(s.tools.length / per) * 120 + 16 }; };
@@ -456,14 +491,14 @@ await rm(new URL("cards/", dir), { recursive: true, force: true });
 await mkdir(new URL("cards/", dir), { recursive: true });
 const alt = {
   header: [cfg.fullName, cfg.role, cfg.location].filter(Boolean).join(", "),
-  about: `About: ${cfg.about.map((a) => a.message).join("; ")}`,
+  about: `Latest work: ${log.map((a) => a.message).join("; ")}`,
   contributions: `${num(total)} contributions since ${data.years[0].year}, longest streak ${streaks.best.n} days`,
   stats: `Stats: ${stats.map(([k, v]) => `${k} ${num(v)}`).join(", ")}`,
   languages: `Languages: ${langs.map((l) => `${l.name} ${l.n}%`).join(", ")}`,
   ...(leet && { leetcode: `LeetCode: ${leet.solved} problems solved (${leet.levels.filter((l) => l[1]).map((l) => l.join(" ")).join(", ")}), mostly in ${leet.language}` }),
   footer: "git push origin main: everything up-to-date",
 };
-for (const k of cfg.contacts) alt[k.icon] = `${icons.get(k.icon)?.title ?? "LinkedIn"}: ${k.label}`;
+for (const k of cfg.contacts) alt[k.icon] = `${icons.get(k.icon)?.title ?? { linkedin: "LinkedIn", website: "Website" }[k.icon]}: ${k.label}`;
 for (const s of cfg.stacks) alt[s.id] = `${s.title}: ${s.tools.map((t) => t[1]).join(", ")}`;
 await card("header", 1280, 420, alt.header, false, header);
 await card("about", 1280, aboutH, alt.about, false, about);
@@ -476,7 +511,7 @@ for (const k of cfg.contacts) await card(k.icon, 630, 110, alt[k.icon], false, c
 await card("footer", 1280, 172, alt.footer, false, footer);
 
 const pic = (id, width) => `<picture><source media="(prefers-color-scheme: dark)" srcset="profile/cards/${id}-dark.svg"><img src="profile/cards/${id}-light.svg" width="${width}" alt="${esc(alt[id])}"></picture>`;
-const link = (k) => `<a href="${k.url}">${pic(k.icon, "49%")}</a>`;
+const link = (k) => `<a href="${esc(k.url)}">${pic(k.icon, "49%")}</a>`;
 const links = cfg.contacts.flatMap((k, i, all) => (i % 2 ? [] : [all.slice(i, i + 2).map(link).join(" ")]));
 const stacks = cfg.stacks.map((s) => pic(s.id, "100%"));
 await writeFile(new URL("../README.md", dir), `<!-- Written by profile/render.mjs. Edit profile/config.json instead. -->

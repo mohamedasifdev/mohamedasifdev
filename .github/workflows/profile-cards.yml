@@ -2,10 +2,10 @@ name: Profile cards
 
 on:
   schedule:
-    - cron: "20 1 * * *"
+    - cron: "20 1,7,13,19 * * *"
   workflow_dispatch:
   push:
-    branches: [main]
+    branches: [main, dynamic-profile]
     paths:
       - "profile/**"
       - "!profile/cards/**"
