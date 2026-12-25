@@ -30,7 +30,7 @@ cfg.location = clip(clean(person.location) || cfg.location, 24);
 // skills: the ones in config.json plus every tool found in the public repos, most used first
 const uses = new Map((data.skills ?? []).map((s) => [s.slug, s.repos]));
 for (const s of cfg.stacks) {
-  for (const k of data.skills ?? []) if (k.stack === s.id && icons.has(k.slug) && !s.tools.some((t) => t[0] === k.slug)) s.tools.push([k.slug, k.label]);
+  for (const k of data.skills ?? []) if (k.stack === s.id && !cfg.hiddenSkills?.includes(k.label) && icons.has(k.slug) && !s.tools.some((t) => t[0] === k.slug)) s.tools.push([k.slug, k.label]);
   s.tools.sort((a, b) => (uses.get(b[0]) ?? 0) - (uses.get(a[0]) ?? 0));
 }
 // contacts: config.json, plus the website and any other account linked on the GitHub profile

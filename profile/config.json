@@ -28,6 +28,7 @@
       "date": "2025"
     }
   ],
+  "hiddenSkills": ["Java"],
   "stacks": [
     {
       "id": "frontend",
