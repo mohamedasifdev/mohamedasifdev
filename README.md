@@ -5,7 +5,7 @@
 
 <picture><source media="(prefers-color-scheme: dark)" srcset="profile/cards/about-dark.svg"><img src="profile/cards/about-light.svg" width="100%" alt="Latest work: SoleSync: Add purchases and supplier management (Phase 7); AI-Battle: hiding scrollwheel; jewel-ECommerce: fixing mobile product flex; git-tutorial: Add new heading for 'git change' in index.html; gsap-cocktails: implementing in Contact section; joined GitHub"></picture>
 
-<picture><source media="(prefers-color-scheme: dark)" srcset="profile/cards/frontend-dark.svg"><img src="profile/cards/frontend-light.svg" width="100%" alt="Languages and frontend: JavaScript, HTML5, CSS3, React, Tailwind CSS, Axios, React Router, TypeScript, Next.js, GSAP, Framer Motion, Redux, Java, Material UI, Python, Responsive"></picture>
+<picture><source media="(prefers-color-scheme: dark)" srcset="profile/cards/frontend-dark.svg"><img src="profile/cards/frontend-light.svg" width="100%" alt="Languages and frontend: JavaScript, HTML5, CSS3, React, Tailwind CSS, Axios, React Router, TypeScript, Next.js, GSAP, Framer Motion, Redux, Material UI, Python, Responsive"></picture>
 
 <picture><source media="(prefers-color-scheme: dark)" srcset="profile/cards/backend-dark.svg"><img src="profile/cards/backend-light.svg" width="100%" alt="Backend and databases: MongoDB, Mongoose, Node.js, Express, JWT, Cloudinary, Firebase, Multer, Razorpay, Zod, REST API"></picture>
 
@@ -13,9 +13,9 @@
 
 <a href="https://leetcode.com/u/RFj2QGlLbm/"><picture><source media="(prefers-color-scheme: dark)" srcset="profile/cards/leetcode-dark.svg"><img src="profile/cards/leetcode-light.svg" width="100%" alt="LeetCode: 24 problems solved (Easy 11, Medium 13), mostly in JavaScript"></picture></a>
 
-<picture><source media="(prefers-color-scheme: dark)" srcset="profile/cards/stats-dark.svg"><img src="profile/cards/stats-light.svg" width="49%" alt="Stats: Contribs 553, Active 137, Best day 26, Repos 29, PRs 3"></picture> <picture><source media="(prefers-color-scheme: dark)" srcset="profile/cards/languages-dark.svg"><img src="profile/cards/languages-light.svg" width="49%" alt="Languages: TypeScript 45%, JavaScript 34%, HTML 13%, CSS 8%"></picture>
+<picture><source media="(prefers-color-scheme: dark)" srcset="profile/cards/stats-dark.svg"><img src="profile/cards/stats-light.svg" width="49%" alt="Stats: Contribs 554, Active 137, Best day 26, Repos 29, PRs 3"></picture> <picture><source media="(prefers-color-scheme: dark)" srcset="profile/cards/languages-dark.svg"><img src="profile/cards/languages-light.svg" width="49%" alt="Languages: TypeScript 45%, JavaScript 34%, HTML 13%, CSS 8%"></picture>
 
-<picture><source media="(prefers-color-scheme: dark)" srcset="profile/cards/contributions-dark.svg"><img src="profile/cards/contributions-light.svg" width="100%" alt="553 contributions since 2025, longest streak 21 days"></picture>
+<picture><source media="(prefers-color-scheme: dark)" srcset="profile/cards/contributions-dark.svg"><img src="profile/cards/contributions-light.svg" width="100%" alt="554 contributions since 2025, longest streak 21 days"></picture>
 
 <a href="mailto:asifmohamed491@gmail.com"><picture><source media="(prefers-color-scheme: dark)" srcset="profile/cards/gmail-dark.svg"><img src="profile/cards/gmail-light.svg" width="49%" alt="Gmail: asifmohamed491@gmail.com"></picture></a> <a href="https://www.linkedin.com/in/mohamedasif07/"><picture><source media="(prefers-color-scheme: dark)" srcset="profile/cards/linkedin-dark.svg"><img src="profile/cards/linkedin-light.svg" width="49%" alt="LinkedIn: mohamedasif07"></picture></a>
 
