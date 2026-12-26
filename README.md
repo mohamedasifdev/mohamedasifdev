@@ -3,7 +3,7 @@
 
 <picture><source media="(prefers-color-scheme: dark)" srcset="profile/cards/header-dark.svg"><img src="profile/cards/header-light.svg" width="100%" alt="Mohamed Asif, Full Stack Developer, Tamil Nadu, India"></picture>
 
-<picture><source media="(prefers-color-scheme: dark)" srcset="profile/cards/about-dark.svg"><img src="profile/cards/about-light.svg" width="100%" alt="Latest work: SoleSync: Add the animated project presentation; AI-Battle: hiding scrollwheel; jewel-ECommerce: fixing mobile product flex; git-tutorial: Add new heading for 'git change' in index.html; gsap-cocktails: implementing in Contact section; joined GitHub"></picture>
+<picture><source media="(prefers-color-scheme: dark)" srcset="profile/cards/about-dark.svg"><img src="profile/cards/about-light.svg" width="100%" alt="Latest work: SoleSync: Add reports, branch analytics and expenses (Phase 10); AI-Battle: hiding scrollwheel; jewel-ECommerce: fixing mobile product flex; git-tutorial: Add new heading for 'git change' in index.html; gsap-cocktails: implementing in Contact section; joined GitHub"></picture>
 
 <picture><source media="(prefers-color-scheme: dark)" srcset="profile/cards/frontend-dark.svg"><img src="profile/cards/frontend-light.svg" width="100%" alt="Languages and frontend: JavaScript, HTML5, CSS3, React, Tailwind CSS, Axios, React Router, TypeScript, Next.js, GSAP, Framer Motion, Redux, Material UI, Python, Responsive"></picture>
 
@@ -11,11 +11,11 @@
 
 <picture><source media="(prefers-color-scheme: dark)" srcset="profile/cards/tools-dark.svg"><img src="profile/cards/tools-light.svg" width="100%" alt="Tools and platforms: ESLint, Vercel, Vite, Git, GitHub, VS Code, Thunder Client, Postman, Netlify, Figma"></picture>
 
-<a href="https://leetcode.com/u/RFj2QGlLbm/"><picture><source media="(prefers-color-scheme: dark)" srcset="profile/cards/leetcode-dark.svg"><img src="profile/cards/leetcode-light.svg" width="100%" alt="LeetCode: 25 problems solved (Easy 11, Medium 14), mostly in JavaScript"></picture></a>
+<a href="https://leetcode.com/u/RFj2QGlLbm/"><picture><source media="(prefers-color-scheme: dark)" srcset="profile/cards/leetcode-dark.svg"><img src="profile/cards/leetcode-light.svg" width="100%" alt="LeetCode: 26 problems solved (Easy 11, Medium 15), mostly in JavaScript"></picture></a>
 
-<picture><source media="(prefers-color-scheme: dark)" srcset="profile/cards/stats-dark.svg"><img src="profile/cards/stats-light.svg" width="49%" alt="Stats: Contribs 573, Active 137, Best day 28, Repos 29, PRs 5"></picture> <picture><source media="(prefers-color-scheme: dark)" srcset="profile/cards/languages-dark.svg"><img src="profile/cards/languages-light.svg" width="49%" alt="Languages: TypeScript 60%, JavaScript 25%, HTML 9%, CSS 6%"></picture>
+<picture><source media="(prefers-color-scheme: dark)" srcset="profile/cards/stats-dark.svg"><img src="profile/cards/stats-light.svg" width="49%" alt="Stats: Contribs 578, Active 138, Best day 28, Repos 29, PRs 5"></picture> <picture><source media="(prefers-color-scheme: dark)" srcset="profile/cards/languages-dark.svg"><img src="profile/cards/languages-light.svg" width="49%" alt="Languages: TypeScript 67%, JavaScript 21%, HTML 7%, CSS 5%"></picture>
 
-<picture><source media="(prefers-color-scheme: dark)" srcset="profile/cards/contributions-dark.svg"><img src="profile/cards/contributions-light.svg" width="100%" alt="573 contributions since 2025, longest streak 21 days"></picture>
+<picture><source media="(prefers-color-scheme: dark)" srcset="profile/cards/contributions-dark.svg"><img src="profile/cards/contributions-light.svg" width="100%" alt="578 contributions since 2025, longest streak 22 days"></picture>
 
 <a href="mailto:mhdasif2603@gmail.com"><picture><source media="(prefers-color-scheme: dark)" srcset="profile/cards/gmail-dark.svg"><img src="profile/cards/gmail-light.svg" width="49%" alt="Gmail: mhdasif2603@gmail.com"></picture></a> <a href="https://www.linkedin.com/in/mohamedasif-/"><picture><source media="(prefers-color-scheme: dark)" srcset="profile/cards/linkedin-dark.svg"><img src="profile/cards/linkedin-light.svg" width="49%" alt="LinkedIn: mohamedasif-"></picture></a>
 
