@@ -1,5 +1,5 @@
 {
-  "solved": 27,
+  "solved": 28,
   "levels": [
     [
       "Easy",
@@ -7,23 +7,23 @@
     ],
     [
       "Medium",
-      16
+      17
     ],
     [
       "Hard",
       0
     ]
   ],
-  "activeDays": 25,
+  "activeDays": 26,
   "language": "JavaScript",
   "topics": [
     [
       "Array",
-      19
+      20
     ],
     [
       "Hash Table",
-      11
+      12
     ],
     [
       "String",
@@ -35,7 +35,7 @@
     ],
     [
       "Matrix",
-      4
+      5
     ]
   ]
 }
