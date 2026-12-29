@@ -1,9 +1,9 @@
 {
-  "solved": 28,
+  "solved": 29,
   "levels": [
     [
       "Easy",
-      11
+      12
     ],
     [
       "Medium",
@@ -14,12 +14,12 @@
       0
     ]
   ],
-  "activeDays": 26,
+  "activeDays": 27,
   "language": "JavaScript",
   "topics": [
     [
       "Array",
-      20
+      21
     ],
     [
       "Hash Table",

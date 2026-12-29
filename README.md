@@ -11,11 +11,11 @@
 
 <picture><source media="(prefers-color-scheme: dark)" srcset="profile/cards/tools-dark.svg"><img src="profile/cards/tools-light.svg" width="100%" alt="Tools and platforms: ESLint, Vercel, Vite, Git, GitHub, VS Code, Thunder Client, Postman, Netlify, Figma"></picture>
 
-<a href="https://leetcode.com/u/RFj2QGlLbm/"><picture><source media="(prefers-color-scheme: dark)" srcset="profile/cards/leetcode-dark.svg"><img src="profile/cards/leetcode-light.svg" width="100%" alt="LeetCode: 28 problems solved (Easy 11, Medium 17), mostly in JavaScript"></picture></a>
+<a href="https://leetcode.com/u/RFj2QGlLbm/"><picture><source media="(prefers-color-scheme: dark)" srcset="profile/cards/leetcode-dark.svg"><img src="profile/cards/leetcode-light.svg" width="100%" alt="LeetCode: 29 problems solved (Easy 12, Medium 17), mostly in JavaScript"></picture></a>
 
-<picture><source media="(prefers-color-scheme: dark)" srcset="profile/cards/stats-dark.svg"><img src="profile/cards/stats-light.svg" width="49%" alt="Stats: Contribs 591, Active 141, Best day 28, Repos 29, PRs 5"></picture> <picture><source media="(prefers-color-scheme: dark)" srcset="profile/cards/languages-dark.svg"><img src="profile/cards/languages-light.svg" width="49%" alt="Languages: TypeScript 70%, JavaScript 21%, HTML 5%, CSS 4%"></picture>
+<picture><source media="(prefers-color-scheme: dark)" srcset="profile/cards/stats-dark.svg"><img src="profile/cards/stats-light.svg" width="49%" alt="Stats: Contribs 593, Active 141, Best day 28, Repos 29, PRs 5"></picture> <picture><source media="(prefers-color-scheme: dark)" srcset="profile/cards/languages-dark.svg"><img src="profile/cards/languages-light.svg" width="49%" alt="Languages: TypeScript 70%, JavaScript 21%, HTML 5%, CSS 4%"></picture>
 
-<picture><source media="(prefers-color-scheme: dark)" srcset="profile/cards/contributions-dark.svg"><img src="profile/cards/contributions-light.svg" width="100%" alt="591 contributions since 2025, longest streak 25 days"></picture>
+<picture><source media="(prefers-color-scheme: dark)" srcset="profile/cards/contributions-dark.svg"><img src="profile/cards/contributions-light.svg" width="100%" alt="593 contributions since 2025, longest streak 25 days"></picture>
 
 <a href="mailto:mhdasif2603@gmail.com"><picture><source media="(prefers-color-scheme: dark)" srcset="profile/cards/gmail-dark.svg"><img src="profile/cards/gmail-light.svg" width="49%" alt="Gmail: mhdasif2603@gmail.com"></picture></a> <a href="https://www.linkedin.com/in/mohamedasif-/"><picture><source media="(prefers-color-scheme: dark)" srcset="profile/cards/linkedin-dark.svg"><img src="profile/cards/linkedin-light.svg" width="49%" alt="LinkedIn: mohamedasif-"></picture></a>
 
