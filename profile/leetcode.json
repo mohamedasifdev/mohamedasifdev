@@ -1,13 +1,13 @@
 {
-  "solved": 30,
+  "solved": 33,
   "levels": [
     [
       "Easy",
-      12
+      14
     ],
     [
       "Medium",
-      18
+      19
     ],
     [
       "Hard",
@@ -19,11 +19,11 @@
   "topics": [
     [
       "Array",
-      22
+      25
     ],
     [
       "Hash Table",
-      12
+      13
     ],
     [
       "String",
@@ -31,11 +31,11 @@
     ],
     [
       "Two Pointers",
-      6
+      7
     ],
     [
-      "Matrix",
-      5
+      "Sorting",
+      6
     ]
   ]
 }
